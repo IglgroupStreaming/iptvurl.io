@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📺 TV Channel Reader - Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📺 TV Channel Reader</h1>
+            <p>Lee, verifica y gestiona listas de canales de TV en formato M3U</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Sección de carga -->
+            <section class="load-section">
+                <div class="card">
+                    <h2>Cargar Lista M3U</h2>
+                    <div class="input-group">
+                        <input type="text" id="urlInput" placeholder="https://ejemplo.com/playlist.m3u" value="https://raw.githubusercontent.com/iptv-org/iptv/master/playlists/country/es.m3u">
+                        <button onclick="loadFromURL()" class="btn btn-primary">Cargar desde URL</button>
+                    </div>
+                    <div class="divider">o</div>
+                    <div class="input-group">
+                        <input type="file" id="fileInput" accept=".m3u,.m3u8" onchange="loadFromFile(event)">
+                        <label for="fileInput" class="btn btn-secondary">📁 Seleccionar archivo M3U</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estadísticas -->
+            <section class="stats-section" id="statsSection" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">📊</span>
+                        <span class="stat-number" id="totalChannels">0</span>
+                        <span class="stat-label">Total Canales</span>
+                    </div>
+                    <div class="stat-card active">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-number" id="activeChannels">0</span>
+                        <span class="stat-label">Activos</span>
+                    </div>
+                    <div class="stat-card inactive">
+                        <span class="stat-icon">❌</span>
+                        <span class="stat-number" id="inactiveChannels">0</span>
+                        <span class="stat-label">Inactivos</span>
+                    </div>
+                    <div class="stat-card groups">
+                        <span class="stat-icon">📁</span>
+                        <span class="stat-number" id="groupCount">0</span>
+                        <span class="stat-label">Grupos</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controles -->
+            <section class="controls-section" id="controlsSection" style="display: none;">
+                <div class="card controls-card">
+                    <div class="controls-group">
+                        <button onclick="checkAllChannels()" class="btn btn-success">
+                            🔍 Verificar Canales
+                        </button>
+                        <button onclick="exportActiveChannels()" class="btn btn-warning">
+                            💾 Exportar Activos (M3U)
+                        </button>
+                        <button onclick="exportToJSON()" class="btn btn-info">
+                            📋 Exportar a JSON
+                        </button>
+                        <button onclick="resetAll()" class="btn btn-danger">
+                            🔄 Reiniciar
+                        </button>
+                    </div>
+                    <div class="progress-container" id="progressContainer" style="display: none;">
+                        <div class="progress-bar" id="progressBar"></div>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filtros -->
+            <section class="filters-section" id="filtersSection" style="display: none;">
+                <div class="card">
+                    <div class="filter-group">
+                        <label for="groupFilter">Filtrar por grupo:</label>
+                        <select id="groupFilter" onchange="applyFilters()">
+                            <option value="all">Todos los grupos</option>
+                        </select>
+                        
+                        <label for="statusFilter">Estado:</label>
+                        <select id="statusFilter" onchange="applyFilters()">
+                            <option value="all">Todos</option>
+                            <option value="active">✅ Activos</option>
+                            <option value="inactive">❌ Inactivos</option>
+                        </select>
+                        
+                        <label for="searchFilter">Buscar:</label>
+                        <input type="text" id="searchFilter" placeholder="Nombre del canal..." oninput="applyFilters()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lista de canales -->
+            <section class="channels-section" id="channelsSection" style="display: none;">
+                <div class="card">
+                    <div class="channels-header">
+                        <h2>📺 Canales</h2>
+                        <span id="channelsCount">0 canales</span>
+                    </div>
+                    <div class="table-container">
+                        <table id="channelsTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nombre</th>
+                                    <th>Grupo</th>
+                                    <th>Tipo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="channelsBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>TV Channel Reader Web v1.0 | Hecho con ❤️</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
